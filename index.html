@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Clinic Management System — Executive Overview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:        #0b1d3a;
+      --navy-mid:    #132847;
+      --navy-light:  #1c3b6b;
+      --blue:        #2563a8;
+      --blue-bright: #3b82d6;
+      --gray-900:    #1e293b;
+      --gray-600:    #475569;
+      --gray-400:    #94a3b8;
+      --gray-100:    #f1f5f9;
+      --white:       #ffffff;
+      --gold:        #f59e0b;
+      --gold-light:  #fcd34d;
+      --green:       #10b981;
+      --radius:      12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--gray-100);
+      color: var(--gray-900);
+      line-height: 1.65;
+    }
+
+    /* ──────────────────────────────
+       NAV
+    ────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy);
+      padding: 0 48px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .nav-logo {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.04em;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      color: var(--gray-400);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: 7px 18px;
+      border-radius: 6px;
+      font-weight: 700 !important;
+      color: var(--navy) !important;
+    }
+    .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+
+    /* ──────────────────────────────
+       HERO
+    ────────────────────────────── */
+    .hero {
+      background: linear-gradient(140deg, var(--navy) 0%, var(--navy-mid) 50%, var(--navy-light) 100%);
+      padding: 100px 48px 90px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before, .hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.05;
+      background: var(--blue-bright);
+    }
+    .hero::before { width: 500px; height: 500px; top: -200px; right: -150px; }
+    .hero::after  { width: 350px; height: 350px; bottom: -150px; left: -100px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245,158,11,0.15);
+      border: 1px solid rgba(245,158,11,0.35);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+    }
+    .hero-badge::before { content: '●'; font-size: 0.55rem; color: var(--gold); }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.15;
+      max-width: 720px;
+      margin: 0 auto 20px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      max-width: 600px;
+      margin: 0 auto 40px;
+      font-size: 1.05rem;
+      color: var(--gray-400);
+      font-weight: 400;
+    }
+    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 13px 30px;
+      border-radius: 8px;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: background .2s, transform .2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 13px 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.22);
+      text-decoration: none;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.05); }
+
+    /* ──────────────────────────────
+       STATS STRIP
+    ────────────────────────────── */
+    .stats {
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .stat {
+      padding: 28px 56px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--gray-400); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    /* ──────────────────────────────
+       SECTION SHARED
+    ────────────────────────────── */
+    .section { padding: 80px 48px; }
+    .section-inner { max-width: 1060px; margin: 0 auto; }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue-bright);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+    .section-sub {
+      font-size: 0.97rem;
+      color: var(--gray-600);
+      max-width: 580px;
+      margin-bottom: 48px;
+    }
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin-bottom: 14px;
+    }
+
+    /* ──────────────────────────────
+       PROBLEM / SOLUTION SPLIT
+    ────────────────────────────── */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .split-card {
+      border-radius: var(--radius);
+      padding: 36px 32px;
+    }
+    .split-card.dark {
+      background: var(--navy-mid);
+      color: var(--white);
+    }
+    .split-card.light {
+      background: var(--white);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 16px rgba(11,29,58,0.07);
+    }
+    .split-card .card-icon {
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+    }
+    .split-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .split-card.dark h3 { color: var(--gold); }
+    .split-card.light h3 { color: var(--navy); }
+    .split-card p { font-size: 0.91rem; }
+    .split-card.dark p { color: #94a3b8; }
+    .split-card.light p { color: var(--gray-600); }
+    .split-card ul { margin-top: 14px; padding-left: 0; list-style: none; }
+    .split-card ul li {
+      font-size: 0.88rem;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .split-card.light ul li { border-bottom-color: #f1f5f9; color: var(--gray-600); }
+    .split-card ul li::before {
+      content: '→';
+      color: var(--gold);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ──────────────────────────────
+       FEATURES DARK SECTION
+    ────────────────────────────── */
+    .features-section {
+      background: var(--navy);
+      padding: 80px 48px;
+    }
+    .features-section .section-title { color: var(--white); }
+    .features-section .section-sub   { color: var(--gray-400); }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: rgba(255,255,255,0.05);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .feature-cell {
+      background: var(--navy-mid);
+      padding: 20px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: background .2s;
+    }
+    .feature-cell:hover { background: var(--navy-light); }
+    .feature-cell .f-num {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      background: rgba(37,99,168,0.5);
+      color: var(--blue-bright);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .feature-cell .f-text {
+      font-size: 0.84rem;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    /* ──────────────────────────────
+       UX BENEFITS
+    ────────────────────────────── */
+    .ux-section { background: var(--white); padding: 80px 48px; }
+    .ux-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .ux-card {
+      border-radius: var(--radius);
+      padding: 30px 26px;
+      border: 1px solid #e2e8f0;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .ux-card:hover { box-shadow: 0 10px 32px rgba(11,29,58,0.1); transform: translateY(-4px); }
+    .ux-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--blue-bright));
+    }
+    .ux-icon { font-size: 1.5rem; margin-bottom: 14px; }
+    .ux-card h4 { font-size: 0.97rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .ux-card p  { font-size: 0.87rem; color: var(--gray-600); }
+
+    /* ──────────────────────────────
+       HANDWRITING NOTE
+    ────────────────────────────── */
+    .note-section { background: var(--gray-100); padding: 60px 48px; }
+    .note-box {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 40px 44px;
+      border-left: 5px solid var(--blue);
+      box-shadow: 0 2px 12px rgba(11,29,58,0.06);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .note-icon { font-size: 2.4rem; }
+    .note-box h3 { font-size: 1.15rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .note-box p  { font-size: 0.9rem; color: var(--gray-600); margin-bottom: 10px; }
+    .note-box p:last-child { margin-bottom: 0; }
+    .note-tip {
+      background: rgba(245,158,11,0.08);
+      border: 1px solid rgba(245,158,11,0.25);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.87rem;
+      color: #92400e;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    /* ──────────────────────────────
+       CTA STRIP
+    ────────────────────────────── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--navy-light) 0%, var(--navy) 100%);
+      padding: 80px 48px;
+      text-align: center;
+    }
+    .cta-section h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+    .cta-section h2 span { color: var(--gold); }
+    .cta-section p { font-size: 1rem; color: var(--gray-400); max-width: 500px; margin: 0 auto 36px; }
+
+    /* ──────────────────────────────
+       FOOTER
+    ────────────────────────────── */
+    footer {
+      background: #070f1e;
+      padding: 28px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer .f-brand { font-size: 0.85rem; font-weight: 700; color: var(--white); }
+    footer .f-brand span { color: var(--gold); }
+    footer .f-copy  { font-size: 0.78rem; color: var(--gray-400); }
+    footer a { color: var(--blue-bright); text-decoration: none; font-size: 0.78rem; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ──────────────────────────────
+       RESPONSIVE
+    ────────────────────────────── */
+    @media (max-width: 800px) {
+      .section, .features-section, .ux-section, .note-section, .cta-section { padding: 56px 24px; }
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .split { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .ux-grid { grid-template-columns: 1fr; }
+      .stat { padding: 22px 28px; }
+      .note-box { grid-template-columns: 1fr; gap: 14px; padding: 28px 24px; }
+    }
+    @media (max-width: 520px) {
+      .features-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav>
+  <div class="nav-logo">Optimize<span>Systems</span></div>
+  <div class="nav-links">
+    <a href="#overview">Overview</a>
+    <a href="#features">Features</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#contact" class="nav-cta">Request Demo</a>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="overview">
+  <div class="hero-badge">LHDN E-Invoice Ready &nbsp;·&nbsp; Clinic Management System</div>
+  <h1>Smarter Patient Data.<br><em>Better Clinical Decisions.</em></h1>
+  <p class="hero-sub">
+    A comprehensive, LHDN-compliant clinic management platform engineered to give doctors instant access to complete patient history — so you can diagnose faster and care better.
+  </p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Request a Demo</a>
+    <a href="#features" class="btn-ghost">Explore Features</a>
+  </div>
+</section>
+
+<!-- ══════════ STATS ══════════ -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">10×</div>
+    <div class="stat-label">Faster Data Review</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">31+</div>
+    <div class="stat-label">Integrated Modules</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">1 Day</div>
+    <div class="stat-label">Learn &amp; Operate</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">24/7</div>
+    <div class="stat-label">Cloud Access</div>
+  </div>
+</div>
+
+<!-- ══════════ PROBLEM / SOLUTION ══════════ -->
+<section class="section" id="overview">
+  <div class="section-inner">
+    <div class="divider"></div>
+    <div class="section-tag">Executive Overview</div>
+    <h2 class="section-title">The Problem With Conventional Systems</h2>
+    <p class="section-sub">Most clinic software stores patient data — but fails to present it in a way that drives efficient decision-making at the point of care.</p>
+
+    <div class="split">
+      <div class="split-card dark">
+        <div class="card-icon">⚠️</div>
+        <h3>What Holds Clinics Back</h3>
+        <p>Doctors reviewing records one-by-one, incomplete consultations, and paper-like inefficiencies — even in computerised clinics.</p>
+        <ul>
+          <li>Flipping through 20–100+ records individually takes too long</li>
+          <li>Manually written summaries can't cross-reference past records</li>
+          <li>Data is stored but not presented for fast, meaningful review</li>
+          <li>Slow retrieval erodes time that should be spent on patient care</li>
+        </ul>
+      </div>
+      <div class="split-card light">
+        <div class="card-icon">✅</div>
+        <h3>How Our System Solves It</h3>
+        <p>We transform patient data from static storage into a live, structured, instantly reviewable resource.</p>
+        <ul>
+          <li>Auto-generated patient history overview — ready before consultation</li>
+          <li>Structured data layout for 10× faster viewing, search &amp; retention</li>
+          <li>Complete information at a glance, reducing diagnostic blind spots</li>
+          <li>Intuitive UI means less time on computers, more time with patients</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FEATURES ══════════ -->
+<section class="features-section" id="features">
+  <div class="section-inner">
+    <div class="divider"></div>
+    <div class="section-tag" style="color: var(--gold);">Comprehensive Modules</div>
+    <h2 class="section-title">31 Integrated Features — One Unified Platform</h2>
+    <p class="section-sub" style="margin-bottom:36px;">Suitable for general, specialist, dental, veterinary, aesthetic, and paediatric practices. No separate systems required.</p>
+
+    <div class="features-grid">
+      <div class="feature-cell"><span class="f-num">01</span><span class="f-text">Patient Demographics &amp; Visit History</span></div>
+      <div class="feature-cell"><span class="f-num">02</span><span class="f-text">Appointment Management &amp; Scheduling</span></div>
+      <div class="feature-cell"><span class="f-num">03</span><span class="f-text">Queue Management with Visual &amp; Audio Calling</span></div>
+      <div class="feature-cell"><span class="f-num">04</span><span class="f-text">Medical Notes, Charting &amp; Graphing</span></div>
+      <div class="feature-cell"><span class="f-num">05</span><span class="f-text">Customizable Dental Chart</span></div>
+      <div class="feature-cell"><span class="f-num">06</span><span class="f-text">Paediatric Growth Charts (Auto-Generated)</span></div>
+      <div class="feature-cell"><span class="f-num">07</span><span class="f-text">Medicine Prescribing &amp; Dispensing</span></div>
+      <div class="feature-cell"><span class="f-num">08</span><span class="f-text">Billing, Payment &amp; Package Management</span></div>
+      <div class="feature-cell"><span class="f-num">09</span><span class="f-text">Medical Certificates &amp; Time Slips</span></div>
+      <div class="feature-cell"><span class="f-num">10</span><span class="f-text">Patient Documents &amp; Image Storage</span></div>
+      <div class="feature-cell"><span class="f-num">11</span><span class="f-text">Referral Letters, Consent Forms &amp; Templates</span></div>
+      <div class="feature-cell"><span class="f-num">12</span><span class="f-text">Treatment Plans &amp; Session Tracking</span></div>
+      <div class="feature-cell"><span class="f-num">13</span><span class="f-text">Inventory &amp; Supplier Management</span></div>
+      <div class="feature-cell"><span class="f-num">14</span><span class="f-text">Panel / Corporate Billing &amp; Auto-Invoicing</span></div>
+      <div class="feature-cell"><span class="f-num">15</span><span class="f-text">Tiered Pricing by Patient Type &amp; Membership</span></div>
+      <div class="feature-cell"><span class="f-num">16</span><span class="f-text">Deposit Management &amp; Tracking</span></div>
+      <div class="feature-cell"><span class="f-num">17</span><span class="f-text">Lab Test &amp; Service Order Tracking</span></div>
+      <div class="feature-cell"><span class="f-num">18</span><span class="f-text">Referral Management &amp; Tracking</span></div>
+      <div class="feature-cell"><span class="f-num">19</span><span class="f-text">Operational &amp; Financial Reports</span></div>
+      <div class="feature-cell"><span class="f-num">20</span><span class="f-text">Clinical &amp; Sales Data Analytics (Graphical)</span></div>
+      <div class="feature-cell"><span class="f-num">21</span><span class="f-text">Automated SMS &amp; Email Reminders</span></div>
+      <div class="feature-cell"><span class="f-num">22</span><span class="f-text">Doctor Commissions Calculation</span></div>
+      <div class="feature-cell"><span class="f-num">23</span><span class="f-text">Stock, Expiry &amp; Outstanding Alerts</span></div>
+      <div class="feature-cell"><span class="f-num">24</span><span class="f-text">Medication Label Printing</span></div>
+      <div class="feature-cell"><span class="f-num">25</span><span class="f-text">Private Cloud — Access on Any Device</span></div>
+      <div class="feature-cell"><span class="f-num">26</span><span class="f-text">In-Clinic Instant Messaging</span></div>
+      <div class="feature-cell"><span class="f-num">27</span><span class="f-text">Multi-Criteria Follow-Up Search</span></div>
+      <div class="feature-cell"><span class="f-num">28</span><span class="f-text">Patient Data Sharing Controls (Group Practice)</span></div>
+      <div class="feature-cell"><span class="f-num">29</span><span class="f-text">Medical Equipment Integration</span></div>
+      <div class="feature-cell"><span class="f-num">30</span><span class="f-text">Automatic Scheduled Database Backup</span></div>
+      <div class="feature-cell"><span class="f-num">31</span><span class="f-text">Fully Customizable to Your Practice</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ UX BENEFITS ══════════ -->
+<section class="ux-section" id="benefits">
+  <div class="section-inner">
+    <div class="divider"></div>
+    <div class="section-tag">Why Clinics Choose Us</div>
+    <h2 class="section-title">Built for Every Person in the Clinic</h2>
+    <p class="section-sub">From doctors to administrators — the system is engineered to reduce friction, prevent errors, and maximize time for patient care.</p>
+
+    <div class="ux-grid">
+      <div class="ux-card">
+        <div class="ux-icon">🔍</div>
+        <h4>Instant History Overview</h4>
+        <p>An auto-generated summary of each patient's medical history is ready the moment consultation begins — no manual preparation needed.</p>
+      </div>
+      <div class="ux-card">
+        <div class="ux-icon">⚡</div>
+        <h4>10× Faster Data Access</h4>
+        <p>Structured data presentation dramatically accelerates viewing speed, search speed, and information retention during consultations.</p>
+      </div>
+      <div class="ux-card">
+        <div class="ux-icon">🖥️</div>
+        <h4>Intuitive Interface</h4>
+        <p>Designed to be learnable on day one. Logical navigation gets tasks done fast — freeing attention for patients, not screens.</p>
+      </div>
+      <div class="ux-card">
+        <div class="ux-icon">🔒</div>
+        <h4>Reliable &amp; Secure</h4>
+        <p>A mature, battle-tested system with automatic backups, access controls, and private cloud hosting for complete data protection.</p>
+      </div>
+      <div class="ux-card">
+        <div class="ux-icon">📊</div>
+        <h4>Full Clinic Oversight</h4>
+        <p>Financial reports, clinical analytics, inventory alerts, and commission tracking — everything an owner or administrator needs in one view.</p>
+      </div>
+      <div class="ux-card">
+        <div class="ux-icon">🤝</div>
+        <h4>Responsive Support</h4>
+        <p>Backed by a dedicated support team and developed in close collaboration with experienced healthcare professionals who understand your needs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ HANDWRITING NOTE ══════════ -->
+<section class="note-section">
+  <div class="section-inner">
+    <div class="note-box">
+      <div class="note-icon">✍️</div>
+      <div>
+        <h3>A Note on Handwriting Input</h3>
+        <p>
+          While our system supports tablet handwriting input for flexibility, typed records unlock the full power of the platform — instant search, automated overviews, and structured data review that handwritten images simply cannot provide.
+        </p>
+        <div class="note-tip">
+          💡 <span><strong>Recommended approach:</strong> Use handwriting only to annotate medical images or dental charts. Use typing — aided by our custom shortcut menus — for all consultation notes to maximize efficiency and search capability.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA ══════════ -->
+<section class="cta-section" id="contact">
+  <h2>Ready to Work <span>Differently?</span></h2>
+  <p>Experience the system through an interactive demo — and see firsthand what unparalleled clinic efficiency looks like.</p>
+  <a href="https://www.optimizesystems.com/clinic-management.html" target="_blank" class="btn-primary">Request an Interactive Demo →</a>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="f-brand">Optimize<span>Systems</span></div>
+  <div class="f-copy">Executive Summary — <a href="https://www.optimizesystems.com/clinic-management.html" target="_blank">optimizesystems.com</a></div>
+</footer>
+
+</body>
+</html>
